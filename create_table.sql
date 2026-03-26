@@ -46,3 +46,7 @@ CREATE TABLE transaction_logs (
 --2. Trong kiến trúc máy tính hiện nay, các thanh xử lý thường là 64 bit(có thể biểu lưu giá trị đến 19 chữ số), do vậy lưu giá trị 18 chữ số kiểu NUMERIC là phù hợp và 18 chữ số có thể lên đến hơn 9 trăm triệu tỷ nên quá dư dả để lưu trữ.
 --3. Hầu hết các đơn vị tiền tệ trên thế giới đều tuân theo tiêu chuẩn ISO 4217: chia nhỏ đến 2 chữ số thập phân do vậy dùng số 2 cho hàng thập phân là phù hợp.
 
+--Tại sao phải có cột balance
+--1. Đảm bảo hiệu năng: truy vấn nhanh hơn với số tiền đã lưu sẵn thay vì thực hiện truy vấn lại các giao dịch rồi tính toán
+--2. Trải nghiệm người dùng: người dùng có thể xem số dư ngay thay vì phải đợi load vì quá trình tính toán
+--3. Kiểm tra tính toàn vẹn: có số dư cùng với các transaction, người dùng có thể tra soát lại các giao dịch, tránh sai sót
